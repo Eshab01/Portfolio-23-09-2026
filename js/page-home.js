@@ -55,7 +55,7 @@
   function renderFeatured() {
     const grid = document.getElementById('featuredProjectsGrid');
     if (!grid || typeof projectData === 'undefined') return;
-    const picks = ['Codeflix', 'AnonyChat', 'Solana Token Creator'];
+    const picks = ['Night Bazaar Auto Drift', 'Codeflix', 'AnonyChat'];
     const items = picks.map((t) => projectData.find((p) => p.title === t)).filter(Boolean);
 
     grid.innerHTML = items.map((p) => `
@@ -87,10 +87,10 @@
     setupIntro();
     animateHeroTitle();
     if (window.Core) window.Core.typewriter('typewriter', [
-      'Full-Stack Developer',
+      'Frontend Developer at DYLIT',
       'B2B Business Development',
       'AI-Augmented Builder',
-      'Product Support @ Teleperformance'
+      'Support Background, Builder Instincts'
     ]);
     renderFeatured();
     setupEmbers();

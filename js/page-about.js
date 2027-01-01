@@ -9,18 +9,18 @@
     { id: 'ieee', label: 'IEEE\nMember' },
     { id: 'hack', label: 'Hackathon\nRegular' },
     { id: 'vap', label: 'Vidyarthi\nArt Press' },
-    { id: 'tp', label: 'Teleperformance' },
-    { id: 'proj', label: '17\nProjects' },
+    { id: 'tp', label: 'DYLIT' },
+    { id: 'proj', label: '18\nProjects' },
     { id: 'cricket', label: 'Cricket\nCaptain' }
   ];
 
   const NODE_INFO = {
-    bca: 'Bachelor of Computer Applications at Chandigarh University (UIC) — College ID 23BCA10443. Where the hackathon habit started.',
+    bca: 'Bachelor of Computer Applications at Chandigarh University, completed in 2026. Where the hackathon habit started.',
     ieee: 'Active IEEE member through college, with regular participation in technical events alongside the hackathon circuit.',
     hack: 'A recurring presence on hackathon weekends — the fastest way I know to ship something in 36 hours flat.',
     vap: 'Co-manage Vidyarthi Art Press — printing, branding and advertising, with a growing B2B push into Punjab\u2019s industrial belt.',
-    tp: 'Current post: product/customer support at Teleperformance, joined May 2026 right after wrapping the WNS internship.',
-    proj: 'Seventeen personal projects and counting — full-stack apps, quick utilities, and after-hours creative experiments.',
+    tp: 'Current post: frontend developer at DYLIT, full-time, building and polishing product interfaces with a usability-first eye.',
+    proj: 'Eighteen personal projects and counting, frontend builds, quick utilities, and after-hours creative experiments.',
     cricket: 'Captain of my village cricket team — tournament wins and a gold medal across multiple seasons.'
   };
 

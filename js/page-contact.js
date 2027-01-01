@@ -17,9 +17,20 @@
     io.observe(box);
   }
 
-  function setupLinkedin() {
-    const el = document.getElementById('linkedinLink');
-    if (el) el.addEventListener('click', (e) => e.preventDefault());
+  function setupCopyEmail() {
+    const btn = document.getElementById('copyEmail');
+    const value = document.getElementById('copyEmailValue');
+    if (!btn || !value) return;
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        value.textContent = 'Copied: ' + email;
+      } catch (err) {
+        value.textContent = email;
+      }
+      setTimeout(() => { value.textContent = 'Tap to copy the address'; }, 2600);
+    });
   }
 
   function setupEmbers() {
@@ -30,7 +41,7 @@
     if (c2) new EmberField(c2, { count: 40, minSpeed: 6, maxSpeed: 18 });
   }
 
-  function boot() { setupTransmission(); setupLinkedin(); setupEmbers(); }
+  function boot() { setupTransmission(); setupCopyEmail(); setupEmbers(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

@@ -177,6 +177,13 @@
         const isOpen = nav.classList.toggle('is-open');
         burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+          nav.classList.remove('is-open');
+          burger.setAttribute('aria-expanded', 'false');
+          burger.focus();
+        }
+      });
       links.querySelectorAll('a').forEach((a) => {
         a.addEventListener('click', () => {
           nav.classList.remove('is-open');

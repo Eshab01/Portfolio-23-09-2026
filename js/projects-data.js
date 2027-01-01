@@ -122,5 +122,12 @@ const projectData = [
     detail: 'The entry point into the Solana ecosystem for me — wallet connection via Phantom/Solflare, then minting a custom SPL token using @solana/web3.js and @solana/spl-token directly from the browser, no backend required.',
     stack: ['Solana', 'web3.js', 'Phantom', 'Solflare'],
     live: null
+  },
+  {
+    num: '18', cat: 'creative', title: 'Night Bazaar Auto Drift',
+    desc: 'A 3D auto-rickshaw drift game in the browser: a whole night-market town, mission and free-play modes, and real-time multiplayer rooms.',
+    detail: 'Built as a single-page Three.js game that installs like an app: drift an auto-rickshaw through a lit-up bazaar town, follow the minimap route in mission mode, or open a room with a short code and race friends in real time. Collision physics, synced destruction and mobile controls included.',
+    stack: ['Three.js', 'JavaScript', 'PWA', 'Multiplayer'],
+    live: 'https://eshab01.github.io/night-bazaar-auto-drift/'
   }
 ];

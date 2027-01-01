@@ -56,10 +56,11 @@
   const navRoot = document.getElementById('nav-root');
   if (navRoot) {
     const linksHtml = NAV_ITEMS.map((item) =>
-      `<li><a href="${item.href}" class="nav__link${PAGE === item.key ? ' is-current' : ''}">${item.label}</a></li>`
+      `<li><a href="${item.href}" class="nav__link${PAGE === item.key ? ' is-current' : ''}"${PAGE === item.key ? ' aria-current="page"' : ''}>${item.label}</a></li>`
     ).join('');
 
     navRoot.innerHTML = `
+    <a class="skip-link" href="#top">Skip to content</a>
     <nav class="nav" id="nav">
       <div class="container">
         <a href="index.html" class="crest" aria-label="Eshab Sachan — home">
@@ -76,7 +77,7 @@
           ${linksHtml}
           <li><a href="assets/resume/Eshab_Sachan_Resume.pdf" download class="btn btn--primary btn--sm">Résumé</a></li>
         </ul>
-        <button class="nav__burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false">
+        <button class="nav__burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -97,7 +98,7 @@
               </svg>
               <span class="crest__name">ESHAB <span>SACHAN</span></span>
             </a>
-            <p class="site-footer__brand-desc">Full-stack developer and B2B operator based in Mohali, Punjab. Building software and closing industrial accounts — usually on the same day.</p>
+            <p class="site-footer__brand-desc">Frontend developer at DYLIT and B2B operator based in Kanpur. Building software and closing industrial accounts, usually on the same day.</p>
           </div>
           <div>
             <div class="site-footer__col-title">SITE MAP</div>
@@ -115,7 +116,7 @@
             <div class="site-footer__links">
               <a href="https://github.com/Eshab01" target="_blank" rel="noopener">GitHub</a>
               <a href="https://netflix-portfolio-iota.vercel.app/" target="_blank" rel="noopener">Codeflix (prior work)</a>
-              <a href="#" id="footerLinkedin">LinkedIn</a>
+              <a href="https://www.linkedin.com/in/eshab-sachan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
           </div>
           <div>
@@ -123,7 +124,7 @@
             <div class="site-footer__links">
               <a href="contact.html">Open a channel</a>
               <a href="assets/resume/Eshab_Sachan_Resume.pdf" download>Download résumé</a>
-              <a href="mailto:your.email@example.com">Email</a>
+              <a href="mailto:eshabsa@gmail.com">Email</a>
             </div>
           </div>
         </div>
@@ -133,7 +134,5 @@
         </div>
       </div>
     </footer>`;
-    const fl = document.getElementById('footerLinkedin');
-    if (fl) fl.addEventListener('click', (e) => e.preventDefault());
   }
 })();
