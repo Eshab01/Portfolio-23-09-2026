@@ -59,6 +59,7 @@
 /* ---------- Reset ---------- */
 *, *::before, *::after{ box-sizing: border-box; }
 html{ scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior: auto; } }
 body{
   margin: 0;
   background: var(--void);
@@ -215,6 +216,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   background: var(--gradient-ember-btn); transition: width .35s var(--ease-out-expo);
 }
 .nav__link:hover{ color: var(--parchment); }
+.nav__link.is-current{ color: var(--signal-gold); }
+.nav__link.is-current::after{ width: 100%; }
+.skip-link{
+  position: fixed; top: -60px; left: 1rem; z-index: 200;
+  padding: 0.7rem 1.1rem; background: var(--signal-gold); color: #1a0a06;
+  font-family: var(--font-label); letter-spacing: 0.08em;
+  transition: top .25s ease;
+}
+.skip-link:focus-visible{ top: 1rem; }
 .nav__link:hover::after{ width: 100%; }
 
 .nav__burger{
@@ -559,7 +569,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .projects__more{ text-align: center; margin-top: 2.8rem; }
 
 /* ============================================================
-   VENTURE (Workilee)
+   VENTURE
    ============================================================ */
 .venture__card{
   position: relative;
@@ -837,3 +847,5 @@ body.has-custom-cursor a, body.has-custom-cursor button, body.has-custom-cursor 
 @media (max-width: 600px){
   .site-footer{ padding-top:3rem; }
 }
+
+.channel--copy{ width: 100%; text-align: left; background: none; border: none; color: inherit; font: inherit; }
