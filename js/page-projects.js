@@ -87,7 +87,10 @@
     });
   }
 
+  let lastFocused = null;
+
   function openModal(p) {
+    lastFocused = document.activeElement;
     document.getElementById('modalNum').textContent = 'FIELD REPORT ' + p.num;
     document.getElementById('modalTitle').textContent = p.title;
     document.getElementById('modalDetail').textContent = p.detail || p.desc;
@@ -96,10 +99,26 @@
     if (p.live) { live.href = p.live; live.style.display = 'inline-flex'; } else { live.style.display = 'none'; }
     document.getElementById('modalOverlay').classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    document.getElementById('modalClose').focus();
   }
   function closeModal() {
-    document.getElementById('modalOverlay').classList.remove('is-open');
+    const overlay = document.getElementById('modalOverlay');
+    if (!overlay.classList.contains('is-open')) return;
+    overlay.classList.remove('is-open');
     document.body.style.overflow = '';
+    if (lastFocused && document.contains(lastFocused)) lastFocused.focus();
+    lastFocused = null;
+  }
+  function trapModalTab(e) {
+    const overlay = document.getElementById('modalOverlay');
+    if (!overlay.classList.contains('is-open') || e.key !== 'Tab') return;
+    const focusable = Array.from(overlay.querySelectorAll('button, a[href]'))
+      .filter((el) => el.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
   function renderProjects() {
@@ -107,7 +126,7 @@
     if (!grid || typeof projectData === 'undefined') return;
 
     grid.innerHTML = projectData.map((p) => `
-      <article class="project-card reveal" data-cat="${p.cat}" data-title="${p.title}">
+      <article class="project-card reveal" data-cat="${p.cat}" data-title="${p.title}" tabindex="0" role="button" aria-label="Open the full report for ${p.title}">
         <div class="project-card__top">
           <span class="project-card__num">${p.num}</span>
           ${p.live ? '<span class="project-card__live">LIVE</span>' : ''}
@@ -120,9 +139,13 @@
     `).join('');
 
     grid.querySelectorAll('.project-card').forEach((card) => {
-      card.addEventListener('click', () => {
+      const open = () => {
         const p = projectData.find((x) => x.title === card.dataset.title);
         if (p) openModal(p);
+      };
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
       });
     });
 
@@ -136,7 +159,10 @@
     if (!overlay) return;
     closeBtn.addEventListener('click', closeModal);
     overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+      trapModalTab(e);
+    });
   }
 
   function boot() {
