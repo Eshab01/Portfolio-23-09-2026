@@ -13,15 +13,20 @@ Daily improvements to eshabsden. Each item lands as its own commit.
 - [x] 2027-01-01 Night Bazaar Auto Drift joins the field reports as project 18
 - [x] 2027-01-01 README and this roadmap
 
+- [x] 2027-01-02 Open Graph and Twitter card meta on every page
+- [x] 2027-01-02 JSON-LD Person schema on the home page
+- [x] 2027-01-02 Project modal: focus trap and return focus on close
+- [x] 2027-01-02 Filter buttons announce result count to screen readers
+- [x] 2027-01-02 Skills page: Next.js and TypeScript depth from current work
+- [x] 2027-01-02 Reduce hero canvas cost on low-power devices
+- [x] 2027-01-02 Print stylesheet for the record page
+- [x] 2027-01-02 Custom 404 page in the same design language
+- [x] 2027-01-02 Sitemap and robots.txt
+
 ## Next
 
-- [ ] Open Graph and Twitter card meta on every page
-- [ ] JSON-LD Person schema on the home page
-- [ ] Project modal: focus trap and return focus on close
-- [ ] Filter buttons announce result count to screen readers
-- [ ] Skills page: Next.js and TypeScript depth from current work
-- [ ] Reduce hero canvas cost on low-power devices
-- [ ] Print stylesheet for the record page
-- [ ] Custom 404 page in the same design language
-- [ ] Sitemap and robots.txt
 - [ ] Keyboard shortcut hint for project filters
+- [ ] Visible focus states audited on every interactive element
+- [ ] Lazy-load below-fold project card rendering
+- [ ] Contact page: response-time note and preferred channel order
+- [ ] Achievements page: dated entries in a consistent format
