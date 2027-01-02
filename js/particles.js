@@ -8,6 +8,9 @@
   'use strict';
 
   const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LOW_POWER = (navigator.connection && navigator.connection.saveData) ||
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+    window.innerWidth < 700;
 
   function EmberField(canvas, opts) {
     if (!canvas) return null;
@@ -25,7 +28,7 @@
     }, opts || {});
 
     this.particles = [];
-    this.w = 0; this.h = 0; this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.w = 0; this.h = 0; this.dpr = Math.min(window.devicePixelRatio || 1, LOW_POWER ? 1.25 : 2);
     this.running = false;
     this.lastT = 0;
 
@@ -76,7 +79,7 @@
 
   EmberField.prototype._seed = function () {
     this.particles = [];
-    const n = window.innerWidth < 700 ? Math.round(this.opts.count * 0.55) : this.opts.count;
+    const n = LOW_POWER ? Math.round(this.opts.count * 0.45) : this.opts.count;
     for (let i = 0; i < n; i++) this.particles.push(this._spawn(false));
   };
 
