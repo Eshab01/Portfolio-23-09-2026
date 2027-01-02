@@ -849,3 +849,18 @@ body.has-custom-cursor a, body.has-custom-cursor button, body.has-custom-cursor 
 }
 
 .channel--copy{ width: 100%; text-align: left; background: none; border: none; color: inherit; font: inherit; }
+
+
+.skill-card__note{ margin-top:1rem; font-size:.88rem; line-height:1.6; color:var(--ash); }
+.project-card:focus-visible{ outline:2px solid var(--comet-teal); outline-offset:3px; }
+
+@media print{
+  body{ background:#fff !important; color:#111 !important; }
+  .site-nav, .site-footer, .intro-loader, .page-transition, canvas,
+  .hero__scroll-cue, .modal-overlay, .projects__filters, .btn{ display:none !important; }
+  .section, .masthead, .hero{ padding:1.2rem 0 !important; min-height:0 !important; }
+  h1, h2, h3, p, li, span, a{ color:#111 !important; text-shadow:none !important; }
+  a{ text-decoration:underline; }
+  .reveal{ opacity:1 !important; transform:none !important; }
+  article, .skill-card, .achievement-card{ break-inside:avoid; border:1px solid #bbb !important; background:#fff !important; }
+}
