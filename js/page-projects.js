@@ -75,14 +75,25 @@
   function setupFilters() {
     const btns = document.querySelectorAll('.filter-btn');
     if (!btns.length) return;
+    const status = document.createElement('p');
+    status.className = 'visually-hidden';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    document.getElementById('filters').appendChild(status);
     btns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.classList.contains('is-active') ? 'true' : 'false');
       btn.addEventListener('click', () => {
-        btns.forEach((b) => b.classList.remove('is-active'));
+        btns.forEach((b) => { b.classList.remove('is-active'); b.setAttribute('aria-pressed', 'false'); });
         btn.classList.add('is-active');
+        btn.setAttribute('aria-pressed', 'true');
         const filter = btn.dataset.filter;
+        let shown = 0;
         document.querySelectorAll('.project-card').forEach((card) => {
-          card.classList.toggle('is-hidden', !(filter === 'all' || card.dataset.cat === filter));
+          const show = filter === 'all' || card.dataset.cat === filter;
+          card.classList.toggle('is-hidden', !show);
+          if (show) shown += 1;
         });
+        status.textContent = shown + (shown === 1 ? ' project' : ' projects') + ' shown: ' + btn.textContent.trim();
       });
     });
   }
